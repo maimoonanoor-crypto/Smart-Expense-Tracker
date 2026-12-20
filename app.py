@@ -17,61 +17,68 @@ if "transactions" not in st.session_state:
 if "budget" not in st.session_state:
     st.session_state.budget = 20000
 
-#styling
+
 st.markdown("""
 <style>
+
+/* Main background and normal text */
 .stApp {
     background: #f3f7f5;
-    color: #18352a;
+    color: #000000;
 }
 
 h1, h2, h3, h4, p, label, span {
-    color: #18352a;
+    color: #000000;
 }
 
+/* Buttons: Black background, White text */
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* Keep button text white in all states */
+.stButton > button *,
+.stFormSubmitButton > button *,
+.stDownloadButton > button * {
+    color: #ffffff !important;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover,
+.stDownloadButton > button:hover {
+    background-color: #222222 !important;
+    color: #ffffff !important;
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* Metric cards */
 div[data-testid="stMetric"] {
     background: #ffffff;
     padding: 18px;
     border-radius: 12px;
-    border: 1px solid #dce9df;
+    border: 1px solid #dddddd;
 }
 
-div[data-testid="stMetric"] label {
-    color: #365c49 !important;
+div[data-testid="stMetric"] label,
+div[data-testid="stMetricValue"] {
+    color: #000000 !important;
 }
 
-div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: #08785a !important;
-}
-
-.stTextInput input,
-.stNumberInput input,
-.stSelectbox div[data-baseweb="select"] {
-    background: #ffffff !important;
-    color: #18352a !important;
-}
-
-.stButton button {
-    background: #08785a !important;
-    color: #ffffff !important;
-    border-radius: 8px;
-}
-
-.stButton button p {
-    color: #ffffff !important;
-}
-
-div[data-testid="stExpander"] {
-    background: #ffffff;
-    border: 1px solid #dce9df;
-    border-radius: 10px;
-}
-
-div[data-testid="stDataFrame"] {
-    background: #ffffff;
-}
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # Header
