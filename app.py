@@ -18,41 +18,45 @@ if "budget" not in st.session_state:
     st.session_state.budget = 20000
 
 
+
 st.markdown("""
 <style>
 
-/* Main background and normal text */
+/* Overall background */
 .stApp {
-    background: #f3f7f5;
+    background-color: #f3f7f5;
     color: #000000;
 }
 
-h1, h2, h3, h4, p, label, span {
-    color: #000000;
+/* All normal text */
+h1, h2, h3, h4, p, label {
+    color: #000000 !important;
 }
 
-/* Buttons: Black background, White text */
-.stButton > button,
-.stFormSubmitButton > button,
-.stDownloadButton > button {
+/* All buttons */
+.stButton button,
+.stFormSubmitButton button,
+.stDownloadButton button {
     background-color: #000000 !important;
     color: #ffffff !important;
     border: 1px solid #000000 !important;
-    border-radius: 9px;
-    font-weight: 600;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
 }
 
-/* Keep button text white in all states */
-.stButton > button *,
-.stFormSubmitButton > button *,
-.stDownloadButton > button * {
+/* Button text */
+.stButton button p,
+.stButton button span,
+.stFormSubmitButton button p,
+.stDownloadButton button p {
     color: #ffffff !important;
 }
 
-.stButton > button:hover,
-.stFormSubmitButton > button:hover,
-.stDownloadButton > button:hover {
-    background-color: #222222 !important;
+/* Button hover */
+.stButton button:hover,
+.stFormSubmitButton button:hover,
+.stDownloadButton button:hover {
+    background-color: #333333 !important;
     color: #ffffff !important;
 }
 
@@ -63,16 +67,28 @@ h1, h2, h3, h4, p, label, span {
     color: #000000 !important;
 }
 
-/* Metric cards */
+/* Cards */
 div[data-testid="stMetric"] {
-    background: #ffffff;
-    padding: 18px;
-    border-radius: 12px;
+    background-color: #ffffff !important;
     border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 18px;
 }
 
 div[data-testid="stMetric"] label,
-div[data-testid="stMetricValue"] {
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    color: #000000 !important;
+}
+
+/* Expanders */
+div[data-testid="stExpander"] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* Select boxes */
+div[data-baseweb="select"] {
+    background-color: #ffffff !important;
     color: #000000 !important;
 }
 
