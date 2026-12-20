@@ -20,65 +20,94 @@ if "budget" not in st.session_state:
 
 
 
+
 st.markdown("""
 <style>
 
-/* Page */
+/* Main page */
 .stApp {
-    background: #f3f7f5 !important;
+    background-color: #f3f7f5 !important;
     color: #000000 !important;
 }
 
-/* All buttons - force white text */
-.stApp button[kind="primary"],
-.stApp button[kind="secondary"],
-.stApp button[data-testid="baseButton-primary"],
-.stApp button[data-testid="baseButton-secondary"] {
-    background: #000000 !important;
-    color: #ffffff !important;
-    border: 1px solid #000000 !important;
-}
-
-/* Every element inside buttons */
-.stApp button[kind="primary"] *,
-.stApp button[kind="secondary"] *,
-.stApp button[data-testid="baseButton-primary"] *,
-.stApp button[data-testid="baseButton-secondary"] * {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-/* Hover and focus */
-.stApp button:hover,
-.stApp button:focus {
-    background: #333333 !important;
-    color: #ffffff !important;
-}
-
-.stApp button:hover *,
-.stApp button:focus * {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-/* Normal text */
-.stApp p,
+/* All normal text */
 .stApp h1,
 .stApp h2,
 .stApp h3,
-.stApp label {
+.stApp h4,
+.stApp p,
+.stApp label,
+.stApp span {
+    color: #000000;
+}
+
+/* All buttons */
+.stApp button {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    border-radius: 9px !important;
+}
+
+/* Button text and icons */
+.stApp button p,
+.stApp button span,
+.stApp button div,
+.stApp button svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Button hover */
+.stApp button:hover {
+    background-color: #333333 !important;
+}
+
+/* White input fields */
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stTextArea textarea {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Select boxes */
+.stSelectbox div[data-baseweb="select"] {
+    background-color: #ffffff !important;
     color: #000000 !important;
 }
 
 /* Metric cards */
 div[data-testid="stMetric"] {
-    background: #ffffff !important;
-    border-radius: 12px;
-    padding: 15px;
+    background-color: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 12px !important;
+    padding: 18px !important;
 }
 
-div[data-testid="stMetric"] * {
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
     color: #000000 !important;
+}
+
+/* Expanders */
+div[data-testid="stExpander"] {
+    background-color: #ffffff !important;
+    border: 1px solid #dddddd !important;
+}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary * {
+    color: #000000 !important;
+}
+
+/* Download button */
+.stDownloadButton button {
+    background-color: #000000 !important;
+    color: #ffffff !important;
 }
 
 </style>
