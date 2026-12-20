@@ -19,76 +19,65 @@ if "budget" not in st.session_state:
 
 
 
+
 st.markdown("""
 <style>
 
-/* Overall background */
+/* Page */
 .stApp {
-    background-color: #f3f7f5;
-    color: #000000;
-}
-
-/* All normal text */
-h1, h2, h3, h4, p, label {
+    background: #f3f7f5 !important;
     color: #000000 !important;
 }
 
-/* All buttons */
-.stButton button,
-.stFormSubmitButton button,
-.stDownloadButton button {
-    background-color: #000000 !important;
+/* All buttons - force white text */
+.stApp button[kind="primary"],
+.stApp button[kind="secondary"],
+.stApp button[data-testid="baseButton-primary"],
+.stApp button[data-testid="baseButton-secondary"] {
+    background: #000000 !important;
     color: #ffffff !important;
     border: 1px solid #000000 !important;
-    border-radius: 9px !important;
-    font-weight: 600 !important;
 }
 
-/* Button text */
-.stButton button p,
-.stButton button span,
-.stFormSubmitButton button p,
-.stDownloadButton button p {
+/* Every element inside buttons */
+.stApp button[kind="primary"] *,
+.stApp button[kind="secondary"] *,
+.stApp button[data-testid="baseButton-primary"] *,
+.stApp button[data-testid="baseButton-secondary"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Hover and focus */
+.stApp button:hover,
+.stApp button:focus {
+    background: #333333 !important;
     color: #ffffff !important;
 }
 
-/* Button hover */
-.stButton button:hover,
-.stFormSubmitButton button:hover,
-.stDownloadButton button:hover {
-    background-color: #333333 !important;
+.stApp button:hover *,
+.stApp button:focus * {
     color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
 }
 
-/* Input fields */
-.stTextInput input,
-.stNumberInput input {
-    background-color: #ffffff !important;
+/* Normal text */
+.stApp p,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp label {
     color: #000000 !important;
 }
 
-/* Cards */
+/* Metric cards */
 div[data-testid="stMetric"] {
-    background-color: #ffffff !important;
-    border: 1px solid #dddddd;
+    background: #ffffff !important;
     border-radius: 12px;
-    padding: 18px;
+    padding: 15px;
 }
 
-div[data-testid="stMetric"] label,
-div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: #000000 !important;
-}
-
-/* Expanders */
-div[data-testid="stExpander"] {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-}
-
-/* Select boxes */
-div[data-baseweb="select"] {
-    background-color: #ffffff !important;
+div[data-testid="stMetric"] * {
     color: #000000 !important;
 }
 
