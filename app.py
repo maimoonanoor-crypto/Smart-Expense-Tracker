@@ -17,28 +17,62 @@ if "transactions" not in st.session_state:
 if "budget" not in st.session_state:
     st.session_state.budget = 20000
 
-# Styling
+#styling
 st.markdown("""
 <style>
 .stApp {
     background: #f3f7f5;
+    color: #18352a;
 }
-h1, h2, h3 {
-    color: #14532d;
+
+h1, h2, h3, h4, p, label, span {
+    color: #18352a;
 }
+
 div[data-testid="stMetric"] {
-    background: white;
+    background: #ffffff;
     padding: 18px;
     border-radius: 12px;
     border: 1px solid #dce9df;
 }
+
+div[data-testid="stMetric"] label {
+    color: #365c49 !important;
+}
+
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    color: #08785a !important;
+}
+
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    background: #ffffff !important;
+    color: #18352a !important;
+}
+
 .stButton button {
-    background: #08785a;
-    color: white;
+    background: #08785a !important;
+    color: #ffffff !important;
     border-radius: 8px;
+}
+
+.stButton button p {
+    color: #ffffff !important;
+}
+
+div[data-testid="stExpander"] {
+    background: #ffffff;
+    border: 1px solid #dce9df;
+    border-radius: 10px;
+}
+
+div[data-testid="stDataFrame"] {
+    background: #ffffff;
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 # Header
 st.title("💰 Smart Expense Tracker")
